@@ -1,5 +1,6 @@
 # 新しい Omarchy から VAIO 環境を再構築する
 
+[追加設定と監査結果](AUDIT.md) を先に確認し、作業後は python3 audit.py で照合する。
 目標はデスクトップ操作と連携機能の再現。OS のインストールと初回ログインを済ませ、一般ユーザーでリポジトリのルートから作業する。Mac 側は既存の環境を使う想定。個人用プロジェクト、指紋登録、アカウントの中身は復元しない。
 
 ## 1. 基準を合わせる
@@ -33,7 +34,7 @@ python3 prepare.py "$work/config"
 | `tools/90-windows-keys` | `~/.config/uwsm/env.d/90-windows-keys` へ。ログインし直してメニューで Super が Windows キー表記になることを確認 |
 | `$work/config/hypr/*.lua` | 対応する `~/.config/hypr/` に統合。bindings.lua 末尾の dofile は cmus-voice/bindings.lua の配置後に有効化。音声操作を省くならその行も省く |
 | 残りの設定4件 | Chromium、Obsidian、Kitty、Omarchy の各候補を同じ相対パスで `~/.config/` に統合。shell.json のロック時間は次節で選択 |
-| 既定のエージェントと音声入力 | Omarchy の設定で Codex と Superwhisper を選択。defaults/agent、defaults/dictation の値は codex、superwhisper。本人がログインし、マイクと日本語モデルを設定 |
+| 既定のエージェントと音声入力 | Omarchy の設定で Codex と Superwhisper を選択。defaults/agent、defaults/dictation の値は codex、superwhisper。本人がログインし、既定マイク、日本語、クラウド処理を設定（音声の外部送信は本人の選択に従う） |
 | Superwhisper パネル | `~/.config/omarchy/plugins/superwhisper-panel` が `/opt/superwhisper/assets/omarchy-plugin/superwhisper-panel` を指すことを確認。実体がない場合はトレイ項目を保留 |
 
 Codex の音声「クリアして」は libvterm.so.0 と Superwhisper の録音メタデータを使う。空の入力欄への直近の音声貼り付けだけを /clear に変換する設計。実際の会話を消さないよう確認には新規セッションを使う。使用枠ウィジェットはローカルの token_count イベントを参照する。初回はイベント発生まで待機表示でも正常。

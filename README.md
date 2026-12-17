@@ -1,5 +1,7 @@
 # VAIO の Omarchy 設定差分
 
+[実機の監査結果・復元時の注意点](AUDIT.md) | [明示導入パッケージ](explicit.txt)
+
 [Mac mini 連携の設計と復元手順](MAC.md) には、SSH、クリップボード、cmus の共有画面と専用ワークスペースをまとめた。
 
 **新規インストールからの復元は [再構築手順](REBUILD.md) から始める。** AI には次の依頼を渡す。
@@ -42,7 +44,7 @@
 
 - 上部バーの背景を `none` から `glassy` に変更。左に cmus、中央に Codex の使用枠、トレイに Superwhisper を追加。バッテリー残量を数値で表示。
 - 時計は中央から天気・更新表示の並びへ移動し、曜日付きから24時間表記の時分だけに変更。Elsewhen を外した。
-- 下部ドックは Folio、cliamp、Activity Monitor、Ghostty、AI エージェント、Steam の順。標準のブラウザー、端末、電卓、Omawrite、Game Vibes の固定を解除。
+- 下部ドックは Folio、Activity Monitor、Ghostty、AI エージェント、Antigravity、Steam、cliamp の順（cliamp は固定情報のみ残存）。標準のブラウザー、端末、電卓、Omawrite、Game Vibes の固定を解除。
 
 ## 配布テンプレート以外の追加設定
 

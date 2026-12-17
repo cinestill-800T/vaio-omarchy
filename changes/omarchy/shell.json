@@ -82,11 +82,12 @@
     "background": "auto",
     "pinned": [
       "folio",
-      "cliamp",
       "Activity Monitor",
       "com.mitchellh.ghostty",
       "omarchy-agent",
-      "steam"
+      "omarchy-agent-agy",
+      "steam",
+      "cliamp"
     ],
     "position": "bottom"
   },
