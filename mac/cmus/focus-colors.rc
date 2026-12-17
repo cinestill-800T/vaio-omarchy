@@ -1,0 +1,9 @@
+set color_win_sel_fg=black
+set color_win_sel_bg=yellow
+set color_win_cur_sel_fg=black
+set color_win_cur_sel_bg=yellow
+set color_win_cur_sel_attr=bold
+set color_win_inactive_sel_fg=black
+set color_win_inactive_sel_bg=cyan
+set color_win_inactive_cur_sel_fg=black
+set color_win_inactive_cur_sel_bg=cyan

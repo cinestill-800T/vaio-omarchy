@@ -1,0 +1,13 @@
+bind -f common up win-up
+bind -f common down win-down
+bind -f common left win-page-up
+bind -f common right win-page-down
+bind -f library left win-next
+bind -f library right win-next
+bind -f playlist left win-next
+bind -f playlist right win-next
+bind -f common tab right-view
+bind -f common back_tab left-view
+bind -f common S-left seek -5
+bind -f common S-right seek +5
+source ~/.config/cmus/focus-colors.rc
