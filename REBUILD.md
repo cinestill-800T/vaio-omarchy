@@ -62,6 +62,8 @@ systemctl --user enable --now vaio-brightness.service
 
 ## 5. Mac と連携する
 
+[SSH 設定例・クリップボード3経路・cmus 専用画面の設計と検証](MAC.md)
+
 SSH は本人の鍵で新規設定し、ローカルの別名を macmini にする。ホスト鍵を確認してから `ssh -o BatchMode=yes -o ConnectTimeout=6 macmini true` が成功すること。接続できなければ連携だけ保留する。
 
 - 音楽は Mac 上の Homebrew 版 cmus を screen セッション cmus の窓0で起動する。既存セッションがない場合の例は `screen -S cmus /opt/homebrew/bin/cmus`。同じユーザーの `/opt/homebrew/bin/cmus-remote -Q` が応答したら vaio.cmus を有効化。再生時は専用ワークスペース、停止時は閲覧用の接続だけ閉じる。
