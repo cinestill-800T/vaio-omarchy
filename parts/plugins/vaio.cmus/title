@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+result=$(timeout 7 ssh -n -F "$HOME/.ssh/config" -o BatchMode=yes -o ConnectTimeout=4 \
+    -o ControlMaster=auto -o ControlPersist=15s -o "ControlPath=$XDG_RUNTIME_DIR/cmus-%C" \
+    macmini /opt/homebrew/bin/cmus-remote -Q 2>/dev/null) || exit 0
+awk '
+/^status / {status = $2}
+/^tag title / {title = substr($0, 11)}
+/^file / {file = substr($0, 6); sub(/^.*\//, "", file); sub(/\.[^.]+$/, "", file)}
+END {if (status) print status, (status == "stopped" ? "" : (title != "" ? title : file))}' <<< "$result"

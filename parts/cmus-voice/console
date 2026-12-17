@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd "$HOME/Work/cmus-voice"
+# Avoid the package wrapper's -c option, which forces embedded mode.
+export PATH="/usr/lib/openai-codex/bin:$PATH"
+exec omarchy-agent-account-exec codex

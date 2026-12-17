@@ -1,0 +1,8 @@
+#!/bin/bash
+set -o pipefail
+case "$1" in
+  ownerSetup.tip.superKey) echo 'Windows キーは Windows ロゴの付いたキーです' ;;
+  firstRun.*|games.startHint|ownerSetup.tip.*|window.*)
+    /usr/bin/omarchy-i18n "$@" | sed -E 's/\bSuper\b/Windows キー/g' ;;
+  *) exec /usr/bin/omarchy-i18n "$@" ;;
+esac

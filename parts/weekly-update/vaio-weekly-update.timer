@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly Omarchy updates on Sunday at 10 AM
+PartOf=graphical-session.target
+
+[Timer]
+OnCalendar=Sun *-*-* 10:00:00
+Persistent=true
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+dir="$HOME/.vaio-clip"
+if (( $# > 1 )); then echo 'vclip [file|-]' >&2; exit 1; fi
+tmp=$(mktemp "$dir/send.XXXXXXXX")
+trap 'rm -f "$tmp"' EXIT
+case "${1-}" in
+    '') LC_ALL=en_US.UTF-8 pbpaste > "$tmp" ;;
+    -) cat > "$tmp" ;;
+    *) cat < "$1" > "$tmp" ;;
+esac
+[[ -s "$tmp" ]] || { echo 'テキストが空です' >&2; exit 1; }
+perl -e '
+    use Fcntl qw(:flock);
+    $SIG{ALRM} = sub { die "VAIO connection timed out\n" };
+    alarm 12;
+    open LOCK, ">>", "$ARGV[0]/lock" or die $!;
+    flock LOCK, LOCK_EX or die $!;
+    open OUT, ">", "$ARGV[0]/data2" or die $!;
+    open B64, "-|", "/usr/bin/base64", "-i", $ARGV[1] or die $!;
+    while (<B64>) { chomp; print OUT $_ }
+    close B64 or die;
+    print OUT "\n";
+    close OUT or die;
+    open ACK, "<", "$ARGV[0]/ack" or die $!;
+    <ACK> eq "ok\n" or die "Copy failed\n";
+    print "VAIO にコピーしました。\n";
+' "$dir" "$tmp"

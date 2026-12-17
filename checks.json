@@ -1,0 +1,34 @@
+{
+  "chromium-flags.conf": [
+    "23c53f2cc3bef9821a8deeb29d63b71efccd2ba2e8ba43fa03ae7796ff995a36",
+    "9bc0d05c6ca64bc924398315cb3c14a6805f0078f8ca74081bd857bbeea10f9a"
+  ],
+  "hypr/autostart.lua": [
+    "907eddc68deabc3ecb5c3337bf76ebb90a7603052e203ac35e50235348a5b65d",
+    "36c1533384388fba7ffe960688905bc378fb18cb80628ff201947572658a5b9c"
+  ],
+  "hypr/bindings.lua": [
+    "cacd3c26faab5ac4b31ec8819675db191b0680eb28fe99f88aa40ca2dc283214",
+    "addd63ff8201f14e204f16be82c35bd391067388a4c288eb8061219aac01eeaf"
+  ],
+  "hypr/input.lua": [
+    "b6e20aca9c3c4d34fa0fb40a0635ce3db5a3d388603eea55a5a4b487cff0df23",
+    "fddf1af143c7facf01042e7d3e9691c6afe46023de37bd4684540ac1c42aa42e"
+  ],
+  "hypr/looknfeel.lua": [
+    "e9a272c2c40ad7785011618c5ff8f5bdbb2bf75ba276655ab92f6a544d53da5a",
+    "cfe28187490564e35c4ef1204ca094c989ee1c17d430810a54842491fb08524f"
+  ],
+  "kitty/kitty.conf": [
+    "1869e1ea69076ecdf513d5a5464a090c323e0f15244a2bbd3cc77fa2546d93b3",
+    "08616667b442ccc47ee73edd690a98e1f10bd706f678f09abe48c710479a141c"
+  ],
+  "obsidian/user-flags.conf": [
+    "6c00f4daeff2b018bda247151a8edee44115273f554cfda00909bc5e56a3ae85",
+    "dfb3df4d8dec1abc13e1d70b5f2f22a193bca11f708899656798849134a27e2f"
+  ],
+  "omarchy/shell.json": [
+    "b9e7f983d61aa3a386b2e2c739b26fe55fc0e04bbb4d409068695cda79af3561",
+    "847ab07085bcf8910fcdb5a356af2b917032fa0e60c7a2907a5c4be6f3679436"
+  ]
+}

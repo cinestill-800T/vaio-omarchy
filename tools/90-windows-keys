@@ -1,0 +1,4 @@
+case ":$PATH:" in
+  *":$HOME/.config/omarchy/windows-keys:"*) ;;
+  *) export PATH="$HOME/.config/omarchy/windows-keys:$PATH" ;;
+esac

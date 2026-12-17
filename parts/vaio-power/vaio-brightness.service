@@ -1,0 +1,12 @@
+[Unit]
+Description=VAIO power management (brightness)
+PartOf=graphical-session.target
+After=wayland-session-waitenv.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.config/omarchy/vaio-power/brightness.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

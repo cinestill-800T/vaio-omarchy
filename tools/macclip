@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+import shlex
+import subprocess
+import sys
+
+if len(sys.argv) > 2:
+    sys.exit("使い方: macclip [Mac上のテキストファイル]")
+command = "LC_ALL=en_US.UTF-8 pbpaste"
+if len(sys.argv) == 2:
+    path = sys.argv[1].removeprefix("~/")
+    if not path.startswith("/"):
+        path = "./" + path
+    command = "cat < " + shlex.quote(path)
+
+result = subprocess.run(["ssh", "-T", "-n", "-o", "BatchMode=yes", "-o",
+                         "ConnectTimeout=6", "macmini", command], stdout=subprocess.PIPE)
+if result.returncode:
+    sys.exit("SSHで取得できませんでした。")
+data = result.stdout
+if not data or b"\0" in data:
+    sys.exit("空またはバイナリのためコピーしませんでした。")
+try:
+    data.decode("utf-8")
+except UnicodeDecodeError:
+    sys.exit("UTF-8のテキストを指定してください。")
+subprocess.run(["wl-copy", "--type", "text/plain;charset=utf-8"], input=data, check=True)
+if subprocess.check_output(["wl-paste", "--no-newline"]) != data:
+    sys.exit("クリップボードの内容が一致しません。")
+print("VAIOのクリップボードにコピーしました。")

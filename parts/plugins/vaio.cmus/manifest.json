@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"vaio.cmus","name":"Mac mini · cmus","version":"1.0.0","author":"vaio","description":"Control cmus on Mac mini","kinds":["bar-widget"],"entryPoints":{"barWidget":"BarWidget.qml"},"barWidget":{"displayName":"Mac mini · cmus","description":"Skip tracks and pause","category":"Tools","allowMultiple":false,"defaultSection":"left"}}

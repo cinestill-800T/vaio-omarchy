@@ -1,0 +1,2 @@
+SUBSYSTEM=="power_supply", KERNEL=="ACAD", ACTION=="add|change", ATTR{online}=="0", RUN+="/usr/bin/sh -c 'echo 1 > /sys/devices/system/cpu/intel_pstate/no_turbo'"
+SUBSYSTEM=="power_supply", KERNEL=="ACAD", ACTION=="add|change", ATTR{online}=="1", RUN+="/usr/bin/sh -c 'echo 0 > /sys/devices/system/cpu/intel_pstate/no_turbo'"

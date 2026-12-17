@@ -1,0 +1,16 @@
+#!/bin/bash
+set -o pipefail
+case "${1-}" in
+  --records|--print|-p)
+    /usr/bin/omarchy-menu-keybindings "$@" | python3 -c '
+import sys,re
+for line in sys.stdin:
+    label,tab,action=line.partition("\t")
+    keys,arrow,description=label.partition("→")
+    keys,n=re.subn(r"\bSUPER\b","Windows キー",keys)
+    if n and arrow:
+        keys=keys.rstrip()+" "*max(1,len(keys)-len(keys.rstrip())-7*n)
+    sys.stdout.write(keys+arrow+description+tab+action)'
+    ;;
+  *) exec /usr/bin/omarchy-menu-keybindings "$@" ;;
+esac

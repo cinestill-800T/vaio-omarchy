@@ -1,0 +1,21 @@
+#!/bin/sh
+# The package's update check override is already set in ~/.codex/config.toml.
+# Defer to the package if its launcher changes or another account is selected.
+if [ "${CODEX_HOME:-$HOME/.codex}" = "$HOME/.codex" ] &&
+   [ -x /usr/lib/openai-codex/bin/codex ] &&
+   [ "$(cat /usr/bin/codex)" = '#!/bin/sh
+exec /usr/lib/openai-codex/bin/codex -c check_for_update_on_startup=false "$@"' ] &&
+   grep -qx 'check_for_update_on_startup = false' "$HOME/.codex/config.toml"; then
+  binary=/usr/lib/openai-codex/bin/codex
+else
+  binary=/usr/bin/codex
+fi
+
+filter="$HOME/.config/omarchy/windows-keys/voice_clear.py"
+if [ -t 0 ] && [ -t 1 ] && [ -r "$filter" ]; then
+  case "${1-}" in
+    ''|--approve-for-me|resume|--resume|--no-alt-screen)
+      exec /usr/bin/python -IB "$filter" "$binary" "$@" ;;
+  esac
+fi
+exec "$binary" "$@"

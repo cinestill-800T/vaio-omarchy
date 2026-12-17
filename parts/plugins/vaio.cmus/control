@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+case "${1:-}" in
+    back) action='player-prev' ;;
+    pause) action='player-pause-playback' ;;
+    resume) action='player-pause' ;;
+    play) action='player-play' ;;
+    forward) action='player-next' ;;
+    *) exit 2 ;;
+esac
+if ! timeout 8 ssh -n -F "$HOME/.ssh/config" -o BatchMode=yes -o ConnectTimeout=4 macmini "/opt/homebrew/bin/cmus-remote -C '$action'"; then
+    notify-send 'Mac mini · cmus' '接続または再生操作に失敗しました'
+    exit 1
+fi

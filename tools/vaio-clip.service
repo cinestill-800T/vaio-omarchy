@@ -1,0 +1,8 @@
+[Unit]
+Description=Receive text from Mac mini over SSH
+[Service]
+ExecStart=%h/.local/bin/vaio-clip-receive
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=default.target

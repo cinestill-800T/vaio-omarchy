@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekly Omarchy system and application update
+After=graphical-session.target
+
+[Service]
+Type=exec
+Environment=OMARCHY_PATH=/usr/share/omarchy
+Environment=OMARCHY_UPDATE_UNATTENDED=1
+ExecStart=/usr/bin/foot --title="Omarchy 定期更新" /bin/bash -lc 'export PATH=/usr/share/omarchy/bin:$PATH; echo "Omarchy 定期更新を開始します。必要に応じて認証してください。"; omarchy update -y || { echo "更新が完了しませんでした。Enter で閉じます。"; read -r; exit 1; }; notify-send "Omarchy" "定期更新処理が終了しました。詳細は端末で確認できます。"; read -rt 60 -p "Enter で閉じます（60秒後に自動で閉じます）" || true'

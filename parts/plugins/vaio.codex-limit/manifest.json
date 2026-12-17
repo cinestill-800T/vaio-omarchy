@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"vaio.codex-limit","name":"Codex","version":"1.0.0","author":"vaio","description":"Local Codex quota and reset countdown","kinds":["bar-widget"],"entryPoints":{"barWidget":"BarWidget.qml"},"barWidget":{"displayName":"Codex","description":"Remaining quota","category":"Tools","allowMultiple":false,"defaultSection":"left"}}

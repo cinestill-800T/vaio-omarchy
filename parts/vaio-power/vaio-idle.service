@@ -1,0 +1,12 @@
+[Unit]
+Description=VAIO power management (idle)
+PartOf=graphical-session.target
+After=wayland-session-waitenv.service
+
+[Service]
+ExecStart=%h/.config/omarchy/vaio-power/idle
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

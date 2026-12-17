@@ -1,0 +1,10 @@
+[Unit]
+Description=Lock after six hours of inactivity including suspend
+PartOf=graphical-session.target
+After=wayland-session-waitenv.service
+[Service]
+ExecStart=%h/.config/omarchy/idle-six/idle-six
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=graphical-session.target

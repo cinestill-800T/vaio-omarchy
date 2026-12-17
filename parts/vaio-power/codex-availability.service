@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep the configured Codex daemon running for Mac mini
+
+[Service]
+ExecStart=/bin/bash %h/.config/omarchy/vaio-power/codex-availability.sh
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

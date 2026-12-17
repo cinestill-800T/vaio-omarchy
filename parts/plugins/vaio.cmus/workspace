@@ -1,0 +1,29 @@
+#!/bin/bash
+set -eu
+unit=vaio-cmus-view.service
+case "${1:-}" in
+    playing)
+        systemctl --user is-active --quiet "$unit" && exit 0
+        systemd-run --user --quiet --collect --unit="$unit" \
+            ghostty --class=org.vaio.cmus --title="Mac mini · cmus" -e \
+            ssh -F "$HOME/.ssh/config" -o BatchMode=yes -o ConnectTimeout=6 \
+            -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -tt macmini \
+            'export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 TERM=xterm-256color; exec /usr/bin/screen -A -U -p 0 -x cmus'
+        ;;
+    paused|stopped|offline)
+        if systemctl --user is-active --quiet "$unit"; then
+            if [[ $(hyprctl activeworkspace -j | jq -r .name) == cmus ]]; then
+                hyprctl dispatch 'hl.dsp.focus({workspace="previous"})' || true
+                if [[ $(hyprctl activeworkspace -j | jq -r .name) == cmus ]]; then
+                    hyprctl dispatch 'hl.dsp.focus({workspace="1"})' || true
+                fi
+            fi
+            systemctl --user stop "$unit"
+        fi
+        ;;
+    focus)
+        if hyprctl clients -j | jq -e 'any(.[]; .class=="org.vaio.cmus" and .workspace.name=="cmus")' >/dev/null; then
+            hyprctl dispatch 'hl.dsp.focus({workspace="name:cmus"})'
+        fi
+        ;;
+esac

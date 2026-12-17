@@ -1,0 +1,6 @@
+#!/bin/bash
+case "$1 $2" in
+  "menu keybindings") shift 2; exec "${0%/*}/omarchy-menu-keybindings" "$@" ;;
+  "i18n "*) shift; exec "${0%/*}/omarchy-i18n" "$@" ;;
+  *) exec /usr/bin/omarchy "$@" ;;
+esac
